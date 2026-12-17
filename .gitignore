@@ -1,6 +1,7 @@
-# Never commit personal invoice data, generated files, or unverified references.
+# Do not commit sales data or generated invoices. Only the blank template is tracked.
 *.xls
 *.xlsx
+!skills/invoice-detail-import/references/invoice-template.xlsx
 *.xlsm
 *.csv
 *.pdf

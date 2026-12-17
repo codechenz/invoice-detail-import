@@ -12,7 +12,8 @@
 
 ## 准备资料
 
-在税务机关渠道取得适用于自己业务的税收分类编码表及当前版本的项目明细导入模板，将文件放在：
+1. 从[国家税务总局上海市税务局下载商品和服务税收分类编码表](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/zzs/201712/P020240523622907575246.xls)，保存为 `tax-classification.xls`，放入下面的 `references/` 目录。
+2. 仓库已包含一份空白发票项目明细导入模板 `invoice-template.xlsx`。使用前请与当地电子税务局当前模板核对；如版本不一致，请使用当前系统提供的模板。
 
 ```text
 skills/invoice-detail-import/references/
@@ -20,7 +21,7 @@ skills/invoice-detail-import/references/
 └── invoice-template.xlsx
 ```
 
-仓库默认不跟踪 Excel 文件：编码表与模板的公开再分发权限尚待核实，同时避免误提交销售明细等敏感文件。请自行从税务机关取得，并确认资料的版本和使用权限。随 Skill 的编码表解析说明针对上述 `.xls` 结构；如果你的表格格式不同，需要让 AI 先检查并适配，不能直接假设列位置一致。
+编码表不随仓库发布，需通过上述链接自行下载。该表和模板不保证实时更新，请在开票前以税务系统当前版本为准。随 Skill 的编码表解析说明针对上述 `.xls` 结构；如果你的表格格式不同，需要让 AI 先检查并适配，不能直接假设列位置一致。仓库忽略其他 Excel 文件，以减少误提交销售明细等敏感资料的风险。
 
 ## 使用
 
@@ -44,9 +45,11 @@ AI 可能需要本地 Python、`openpyxl` 和 `xlrd`；必要时应在隔离环�
 ```text
 skills/invoice-detail-import/
 ├── SKILL.md
-└── references/             # 本机存放参考文件，不提交到 Git
+└── references/
+    ├── invoice-template.xlsx    # 随仓库提供的空白模板
+    └── tax-classification.xls   # 自行下载，不提交到 Git
 ```
 
 ## 许可证与第三方资料
 
-本仓库原创的说明文件以 [MIT License](LICENSE) 发布。第三方编码表、税务模板及其内容不受本项目许可证授权，权利和使用条件以各自来源为准；如发现权利或来源问题，请通过 GitHub Issue 联系维护者。
+本仓库原创的说明文件以 [MIT License](LICENSE) 发布。随仓库提供的空白模板由提供者授权公开，其权利和使用条件以相应权利人的授权为准，**不属于 MIT 许可证授权范围**。编码表由使用者通过税务机关链接自行下载；如发现权利或来源问题，请通过 GitHub Issue 联系维护者。
