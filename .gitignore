@@ -1,0 +1,13 @@
+# Never commit personal invoice data, generated files, or unverified references.
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.pdf
+~$*
+.DS_Store
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
